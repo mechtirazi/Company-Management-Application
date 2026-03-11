@@ -1,0 +1,197 @@
+.layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  margin-left: 280px; /* Account for sidebar width */
+  width: calc(100% - 280px); /* Subtract sidebar width */
+}
+
+.main {
+  padding: 24px;
+  background: #f8fafc;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex: 1;
+}
+
+/* ===== DARK THEME ===== */
+body[data-theme="dark"] .layout {
+  background: #0f172a;
+}
+
+body[data-theme="dark"] .content {
+  background: transparent;
+}
+
+body[data-theme="dark"] .main {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+/* For tablets and smaller desktops */
+@media (max-width: 1024px) {
+  .content {
+    margin-left: 0;
+    width: 100%;
+  }
+  
+  /* When sidebar is open on mobile */
+  .sidebar-open .content {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+  }
+}
+
+/* For mobile devices */
+@media (max-width: 768px) {
+  .layout {
+    position: relative;
+  }
+  
+  .content {
+    margin-left: 0;
+    width: 100%;
+  }
+  
+  .main {
+    padding: 20px 16px;
+  }
+  
+  /* When sidebar is open on mobile */
+  .sidebar-open .content {
+    margin-left: 0;
+    width: 100%;
+    transform: translateX(280px);
+    overflow: hidden;
+  }
+  
+  .sidebar-open .main {
+    border-radius: 12px 0 0 12px;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ===== SMOOTH TRANSITIONS ===== */
+.layout,
+.content,
+.main {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== SCROLLBAR STYLING ===== */
+.main::-webkit-scrollbar {
+  width: 6px;
+}
+
+.main::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 3px;
+}
+
+.main::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.main::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Dark mode scrollbar */
+body[data-theme="dark"] .main::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+body[data-theme="dark"] .main::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+body[data-theme="dark"] .main::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ===== LOADING STATES ===== */
+body[data-theme="dark"] .loading {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  color: #94a3b8;
+}
+
+/* ===== CONTENT CARDS ===== */
+body[data-theme="dark"] .card {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+}
+
+/* ===== FIX FOR SIDEBAR INTERACTION ===== */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  z-index: 1000;
+}
+
+/* Ensure content doesn't get hidden behind sidebar */
+@media (min-width: 1025px) {
+  .content {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+  }
+}
+
+/* ===== OVERLAY FOR MOBILE SIDEBAR ===== */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  display: none;
+}
+
+.sidebar-open .sidebar-overlay {
+  display: block;
+}
+
+/* ===== IMPROVED FOCUS MANAGEMENT ===== */
+body[data-theme="dark"] .main :focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ===== ENHANCED BACKGROUND PATTERN ===== */
+body[data-theme="dark"] .main::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.03) 0%, transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.03) 0%, transparent 25%);
+  pointer-events: none;
+  z-index: -1;
+}

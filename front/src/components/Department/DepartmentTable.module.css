@@ -1,0 +1,330 @@
+.departmentsTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-family, Arial, sans-serif);
+}
+
+.departmentsTable th,
+.departmentsTable td {
+  padding: 10px 12px;
+  border: 1px solid #e6e9ee;
+  text-align: left;
+}
+
+/* FIXED: Removed extra space in selector */
+.departmentsTable thead th {
+  background: #f8fafc;
+  color: #111827;
+  font-weight: 600;
+}
+
+.departmentsTable tbody tr:nth-child(odd) {
+  background: #ffffff;
+}
+
+.departmentsTable tbody tr:nth-child(even) {
+  background: #fbfdff;
+}
+
+.editDepartmentForm {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.editDepartmentForm input,
+.editDepartmentForm select {
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+}
+
+.editDepartmentForm button {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #111827; /* ensure text is visible */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.editDepartmentForm button:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.error {
+  color: #ef4444;
+  margin-left: 8px;
+}
+
+.pagination {
+  margin-top: 16px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.pagination button {
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #111827; /* ensure pagination text visible */
+  cursor: pointer;
+  font-size: 14px;
+  min-width: 80px;
+  transition: all 0.2s;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Action Buttons */
+.actionButtons {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+/* View Button */
+.viewBtn {
+  background: #f0f9ff;
+  color: #0369a1;
+  border: 1px solid #7dd3fc;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.viewBtn:hover {
+  background: #e0f2fe;
+  border-color: #38bdf8;
+}
+
+/* Edit Button */
+.controlBtn {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #86efac;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+  margin-left: 8px;
+}
+
+.controlBtn:hover {
+  background: #dcfce7;
+  border-color: #4ade80;
+}
+
+/* Delete Button */
+.deleteBtn {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.deleteBtn:hover {
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.noData {
+  color: #64748b;
+  margin-top: 12px;
+  text-align: center;
+  padding: 24px;
+  background: #f8fafc;
+  border-radius: 4px;
+  border: 1px dashed #e2e8f0;
+}
+
+/* ===== DARK THEME ===== */
+body[data-theme="dark"] .departmentsTable th,
+body[data-theme="dark"] .departmentsTable td {
+  border: 1px solid #334155;
+  color: #e2e8f0;
+}
+
+/* FIXED: Removed extra space and added explicit background */
+body[data-theme="dark"] .departmentsTable thead th {
+  background: #0f172a;
+  color: #f1f5f9;
+  border-bottom: 2px solid #475569;
+}
+
+/* FIXED: Explicit background colors for all rows */
+body[data-theme="dark"] .departmentsTable tbody tr {
+  background: #1e293b;
+}
+
+body[data-theme="dark"] .departmentsTable tbody tr:nth-child(odd) {
+  background: #1e293b;
+}
+
+body[data-theme="dark"] .departmentsTable tbody tr:nth-child(even) {
+  background: #1a2438; /* Slightly different color for contrast */
+}
+
+body[data-theme="dark"] .departmentsTable tbody tr:hover {
+  background: #2d3748; /* Different color for hover state */
+}
+
+/* FIXED: Ensure TD cells inherit the row background */
+body[data-theme="dark"] .departmentsTable tbody tr td {
+  background: inherit !important;
+}
+
+/* Edit Form Dark Mode */
+body[data-theme="dark"] .editDepartmentForm input,
+body[data-theme="dark"] .editDepartmentForm select {
+  background: #0f172a;
+  border: 1px solid #475569;
+  color: #e2e8f0;
+  border-radius: 4px;
+}
+
+body[data-theme="dark"] .editDepartmentForm input:focus,
+body[data-theme="dark"] .editDepartmentForm select:focus {
+  border-color: #60a5fa;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
+}
+
+body[data-theme="dark"] .editDepartmentForm button {
+  background: #334155;
+  border: 1px solid #475569;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .editDepartmentForm button:hover {
+  background: #475569;
+  border-color: #64748b;
+}
+
+/* Error Message Dark Mode */
+body[data-theme="dark"] .error {
+  color: #fca5a5;
+}
+
+/* Pagination Dark Mode */
+body[data-theme="dark"] .pagination button {
+  background: #334155;
+  border: 1px solid #475569;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .pagination button:hover:not(:disabled) {
+  background: #475569;
+  border-color: #64748b;
+}
+
+body[data-theme="dark"] .pagination button:disabled {
+  background: #1e293b;
+  color: #64748b;
+  border-color: #334155;
+}
+
+/* Action Buttons Dark Mode */
+body[data-theme="dark"] .viewBtn {
+  background: rgba(56, 189, 248, 0.1);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+body[data-theme="dark"] .viewBtn:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+body[data-theme="dark"] .controlBtn {
+  background: rgba(34, 197, 94, 0.1);
+  color: #86efac;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+body[data-theme="dark"] .controlBtn:hover {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.5);
+}
+
+body[data-theme="dark"] .deleteBtn {
+  background: rgba(239, 68, 68, 0.1);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+body[data-theme="dark"] .deleteBtn:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+/* No Data Dark Mode */
+body[data-theme="dark"] .noData {
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed #475569;
+}
+
+/* Ensure all text inside table inherits dark mode colors */
+body[data-theme="dark"] .departmentsTable,
+body[data-theme="dark"] .departmentsTable * {
+  color: inherit;
+}
+
+/* Smooth transitions for theme switching */
+.departmentsTable,
+.editDepartmentForm,
+.pagination,
+.actionButtons,
+.viewBtn,
+.controlBtn,
+.deleteBtn,
+.noData {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Responsive design for dark mode */
+@media (max-width: 768px) {
+  body[data-theme="dark"] .editDepartmentForm {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  body[data-theme="dark"] .actionButtons {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  body[data-theme="dark"] .pagination {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

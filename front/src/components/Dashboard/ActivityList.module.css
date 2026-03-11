@@ -1,0 +1,204 @@
+.activityList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activityItem {
+  padding: 12px 16px;
+  background-color: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.activityType {
+  font-weight: 600;
+  color: #3b82f6;
+  font-size: 14px;
+}
+
+.activityText {
+  color: #374151;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.activityDate {
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* ===== DARK THEME ===== */
+body[data-theme="dark"] .activityList {
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .activityItem {
+  background-color: rgba(15, 23, 42, 0.6);
+  border: 1px solid #334155;
+  backdrop-filter: blur(10px);
+}
+
+body[data-theme="dark"] .activityItem:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: #475569;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+body[data-theme="dark"] .activityType {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+body[data-theme="dark"] .activityText {
+  color: #f1f5f9;
+  font-size: 14px;
+}
+
+body[data-theme="dark"] .activityDate {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+/* Activity type specific colors */
+body[data-theme="dark"] .activityType.task-created {
+  color: #60a5fa; /* Blue */
+}
+
+body[data-theme="dark"] .activityType.task-completed {
+  color: #34d399; /* Green */
+}
+
+body[data-theme="dark"] .activityType.task-updated {
+  color: #fbbf24; /* Amber */
+}
+
+body[data-theme="dark"] .activityType.task-deleted {
+  color: #f87171; /* Red */
+}
+
+body[data-theme="dark"] .activityType.user-joined {
+  color: #a78bfa; /* Purple */
+}
+
+body[data-theme="dark"] .activityType.status-changed {
+  color: #f59e0b; /* Orange */
+}
+
+/* Optional: Add icons for different activity types */
+body[data-theme="dark"] .activityItem::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 100%;
+  background: #60a5fa;
+  border-radius: 2px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+body[data-theme="dark"] .activityItem:hover::before {
+  opacity: 1;
+}
+
+/* Ensure all text inside activity list inherits dark mode colors */
+body[data-theme="dark"] .activityList * {
+  color: inherit;
+}
+
+/* Smooth transitions for theme switching */
+.activityList,
+.activityItem,
+.activityType,
+.activityText,
+.activityDate {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Focus states for accessibility */
+body[data-theme="dark"] .activityItem:focus-within {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Responsive design for dark mode */
+@media (max-width: 768px) {
+  body[data-theme="dark"] .activityItem {
+    padding: 16px 20px;
+    border-radius: 6px;
+  }
+  
+  body[data-theme="dark"] .activityType {
+    font-size: 15px;
+  }
+  
+  body[data-theme="dark"] .activityText {
+    font-size: 15px;
+  }
+  
+  body[data-theme="dark"] .activityDate {
+    font-size: 13px;
+  }
+}
+
+/* Optional: Add alternating background colors for better readability */
+body[data-theme="dark"] .activityItem:nth-child(even) {
+  background-color: rgba(15, 23, 42, 0.8);
+}
+
+body[data-theme="dark"] .activityItem:nth-child(even):hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Optional: Add timestamp styling with icons */
+body[data-theme="dark"] .activityDate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body[data-theme="dark"] .activityDate::before {
+  content: '🕒';
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+/* Optional: Add user avatar or initiator info */
+body[data-theme="dark"] .activityInitiator {
+  color: #cbd5e1;
+  font-size: 12px;
+  margin-top: 2px;
+  font-style: italic;
+}
+
+/* Optional: Add priority or importance indicators */
+body[data-theme="dark"] .activityItem.important {
+  border-left: 3px solid #f87171;
+  background-color: rgba(248, 113, 113, 0.05);
+}
+
+body[data-theme="dark"] .activityItem.normal {
+  border-left: 3px solid #60a5fa;
+}
+
+body[data-theme="dark"] .activityItem.low {
+  border-left: 3px solid #94a3b8;
+}
+
+/* Optional: Add empty state styling */
+body[data-theme="dark"] .emptyActivity {
+  color: #94a3b8;
+  font-style: italic;
+  text-align: center;
+  padding: 40px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  border: 1px dashed #475569;
+}

@@ -1,0 +1,163 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+}
+
+.form label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form input,
+.form select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border 0.2s ease;
+}
+
+.form input:focus,
+.form select:focus {
+  border-color: #4a6cf7;
+  outline: none;
+}
+
+.form div {
+  display: flex;
+  flex-direction: column;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.buttons button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition:
+    background 0.2s ease,
+    opacity 0.15s ease;
+}
+
+.buttons button:first-child {
+  background: #4a6cf7;
+  color: #fff;
+}
+
+.buttons button:first-child:hover {
+  opacity: 0.9;
+}
+
+.buttons button:last-child {
+  background: #ddd;
+}
+
+.buttons button:last-child:hover {
+  background: #ccc;
+}
+
+/* Enabled/disabled variants for submit button */
+.submitDisabled {
+  background: #d1d5db; /* gray */
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.submitEnabled {
+  background: #4a6cf7;
+  color: #fff;
+}
+
+/* ===== DARK THEME ===== */
+body[data-theme="dark"] .form {
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .form label {
+  color: #f1f5f9;
+}
+
+body[data-theme="dark"] .form input,
+body[data-theme="dark"] .form select {
+  background: #0f172a;
+  border: 1px solid #475569;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .form input::placeholder {
+  color: #94a3b8;
+}
+
+body[data-theme="dark"] .form input:focus,
+body[data-theme="dark"] .form select:focus {
+  border-color: #60a5fa;
+  background: #0f172a;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
+}
+
+/* Dark mode buttons */
+body[data-theme="dark"] .buttons button:first-child {
+  background: #3b82f6;
+  color: #fff;
+}
+
+body[data-theme="dark"] .buttons button:first-child:hover {
+  background: #2563eb;
+}
+
+body[data-theme="dark"] .buttons button:last-child {
+  background: #475569;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .buttons button:last-child:hover {
+  background: #64748b;
+}
+
+/* Dark mode submit button states */
+body[data-theme="dark"] .submitDisabled {
+  background: #374151;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+body[data-theme="dark"] .submitEnabled {
+  background: #3b82f6;
+  color: #fff;
+}
+
+body[data-theme="dark"] .submitEnabled:hover {
+  background: #2563eb;
+}
+
+/* Ensure all form text is readable in dark mode */
+body[data-theme="dark"] .form * {
+  color: inherit;
+}
+
+/* Smooth transitions for theme switching */
+.form,
+.form input,
+.form select,
+.form label,
+.buttons button {
+  transition: all 0.3s ease-in-out;
+}

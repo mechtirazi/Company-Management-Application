@@ -1,0 +1,36 @@
+.container {
+  flex: 1;
+  padding: 32px;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 64px 0 8px 0; /* mt-16 + mb-2 */
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: #6b7280; /* gray-500 */
+  margin-bottom: 32px;
+}
+
+.errorBox {
+  background: #fef2f2; /* light red */
+  color: #b91c1c; /* red-600 */
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 32px;
+}
+
+.loading {
+  text-align: center;
+  padding: 96px 0; /* py-24 */
+  color: #6b7280;
+}

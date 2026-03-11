@@ -1,0 +1,71 @@
+.container {
+  padding: 2rem;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.tableWrapper {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+}
+
+.empty {
+  margin-top: 2rem;
+  text-align: center;
+  color: #777;
+  font-style: italic;
+}
+
+/* ===== DARK THEME ===== */
+body[data-theme="dark"] .container {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .title {
+  color: #f1f5f9;
+}
+
+body[data-theme="dark"] .tableWrapper {
+  background: #1e293b;
+  border: 1px solid #334155;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 2px 6px rgba(0, 0, 0, 0.2);
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .empty {
+  color: #94a3b8;
+}
+
+/* Optional: Add smooth transitions for theme switching */
+.container,
+.tableWrapper,
+.title,
+.empty {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Ensure text inside table wrapper inherits dark mode colors */
+body[data-theme="dark"] .tableWrapper * {
+  color: inherit;
+}
+
+/* Responsive design for dark mode */
+@media (max-width: 768px) {
+  body[data-theme="dark"] .container {
+    padding: 1rem;
+  }
+  
+  body[data-theme="dark"] .tableWrapper {
+    padding: 0.75rem;
+    border-radius: 8px;
+  }
+}

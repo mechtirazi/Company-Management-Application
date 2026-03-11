@@ -1,0 +1,138 @@
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 20px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px #e0e7ef;
+}
+
+.table thead {
+  background: #f4f6fb;
+}
+
+.table th {
+  text-align: left;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #2911ae;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.table td {
+  padding: 14px 16px;
+  font-size: 15px;
+  background: #fff;
+  color: #000;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.table tr:hover td {
+  background: #f8f9fa;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actionBtn {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.15s ease;
+}
+
+/* Edit button (primary) */
+.edit {
+  background: #2d6cdf;
+  color: #fff;
+}
+
+.edit:hover {
+  background: #1a5bbf;
+}
+
+/* Delete button (soft red) to match your soft UI style */
+.delete {
+  background: #f8d7da;
+  color: #dc3545;
+  border: 1px solid #f5c6cb;
+}
+
+.delete:hover {
+  background: #f4c2c4;
+}
+
+/* ===== DARK THEME ===== */
+body[data-theme="dark"] .table {
+  background: #1e293b;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+body[data-theme="dark"] .table thead {
+  background: #0f172a;
+}
+
+body[data-theme="dark"] .table th {
+  color: #60a5fa;
+  border-bottom: 1px solid #334155;
+  background: #0f172a;
+}
+
+body[data-theme="dark"] .table td {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-bottom: 1px solid #334155;
+}
+
+body[data-theme="dark"] .table tr:hover td {
+  background: #334155;
+}
+
+/* Dark mode action buttons */
+body[data-theme="dark"] .edit {
+  background: #3b82f6;
+  color: #fff;
+}
+
+body[data-theme="dark"] .edit:hover {
+  background: #2563eb;
+}
+
+body[data-theme="dark"] .delete {
+  background: rgba(220, 53, 69, 0.2);
+  color: #fca5a5;
+  border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+body[data-theme="dark"] .delete:hover {
+  background: rgba(220, 53, 69, 0.3);
+}
+
+/* Optional: Add alternating row colors for better readability in dark mode */
+body[data-theme="dark"] .table tbody tr:nth-child(even) td {
+  background: #1a2438;
+}
+
+body[data-theme="dark"] .table tbody tr:nth-child(even):hover td {
+  background: #2d3748;
+}
+
+/* Ensure smooth transitions */
+.table,
+.table th,
+.table td,
+.actionBtn {
+  transition: all 0.3s ease-in-out;
+}

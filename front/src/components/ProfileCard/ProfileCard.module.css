@@ -1,0 +1,92 @@
+.card {
+  padding: 16px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.email {
+  color: #64748b;
+}
+
+.info {
+  margin-top: 8px;
+}
+
+/* Dark mode using media query */
+@media (prefers-color-scheme: dark) {
+  .card {
+    background: #1e293b;
+    color: #f1f5f9;
+  }
+  
+  .name {
+    color: #f1f5f9;
+  }
+  
+  .email {
+    color: #94a3b8;
+  }
+  
+  .info {
+    color: #cbd5e1;
+  }
+}
+
+/* Alternative: Class-based dark mode */
+.dark-mode .card {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+.dark-mode .name {
+  color: #f1f5f9;
+}
+
+.dark-mode .email {
+  color: #94a3b8;
+}
+
+.dark-mode .info {
+  color: #cbd5e1;
+}
+
+/* Optional: CSS variables approach */
+:root {
+  --card-bg: #fff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #64748b;
+}
+
+[data-theme="dark"] {
+  --card-bg: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #cbd5e1;
+}
+
+.card.vars {
+  background: var(--card-bg);
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.card.vars .name {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text-primary);
+}
+
+.card.vars .email {
+  color: var(--text-secondary);
+}
+
+.card.vars .info {
+  margin-top: 8px;
+  color: var(--text-muted);
+}

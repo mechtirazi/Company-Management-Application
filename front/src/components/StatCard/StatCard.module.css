@@ -1,0 +1,117 @@
+:root {
+  --card-bg: #fff;
+  --card-border: #e2e8f0;
+  --icon-color: #64748b;
+  --title-color: #64748b;
+  --value-color: #1e293b;
+  --label-color: #64748b;
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --card-bg: #1e293b;
+    --card-border: #334155;
+    --icon-color: #94a3b8;
+    --title-color: #94a3b8;
+    --value-color: #f1f5f9;
+    --label-color: #94a3b8;
+    --shadow: rgba(0, 0, 0, 0.3);
+  }
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px var(--shadow);
+  border: 1px solid var(--card-border);
+  text-align: center;
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.icon {
+  font-size: 24px;
+  margin-bottom: 12px;
+  color: var(--icon-color);
+}
+
+.content {
+  width: 100%;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--title-color);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 8px 0;
+}
+
+.value {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  color: var(--value-color);
+  line-height: 1.2;
+}
+
+.label {
+  color: var(--label-color);
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Color variants - adjusted for dark mode */
+.card.primary .value {
+  color: #60a5fa;
+}
+
+.card.success .value {
+  color: #34d399;
+}
+
+.card.warning .value {
+  color: #fbbf24;
+}
+
+.card.danger .value {
+  color: #f87171;
+}
+
+/* Loading state */
+.value.loading {
+  color: var(--icon-color);
+  opacity: 0.7;
+}
+
+/* Alternative class-based dark mode */
+.dark-mode .card {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+.dark-mode .icon {
+  color: #94a3b8;
+}
+
+.dark-mode .title,
+.dark-mode .label {
+  color: #94a3b8;
+}
+
+.dark-mode .value {
+  color: #f1f5f9;
+}
+
+.dark-mode .value.loading {
+  color: #475569;
+}

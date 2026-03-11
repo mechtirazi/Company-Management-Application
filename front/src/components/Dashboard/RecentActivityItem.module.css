@@ -1,0 +1,81 @@
+/* src/components/Dashboard/RecentActivityItem.module.css */
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #eef2f7;
+  transition: all 0.3s ease;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.message {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.time {
+  color: #94a3b8;
+  font-size: 12px;
+  margin-left: 12px;
+  white-space: nowrap;
+}
+
+/* ===== DARK THEME ===== */
+body[data-theme="dark"] .item {
+  background: #1e293b;
+  border: 1px solid #334155;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+body[data-theme="dark"] .item:hover {
+  background: #2d3748;
+  border-color: #475569;
+}
+
+body[data-theme="dark"] .title {
+  color: #f1f5f9;
+}
+
+body[data-theme="dark"] .message {
+  color: #cbd5e1;
+}
+
+body[data-theme="dark"] .time {
+  color: #94a3b8;
+}
+
+/* Optional: Add alternating background colors for list items in dark mode */
+body[data-theme="dark"] .item:nth-child(even) {
+  background: #1a2438;
+}
+
+body[data-theme="dark"] .item:nth-child(even):hover {
+  background: #2d3748;
+}
+
+/* Ensure smooth transitions for theme switching */
+.item,
+.title,
+.message,
+.time {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Focus state for accessibility */
+body[data-theme="dark"] .item:focus-within {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}

@@ -1,0 +1,14 @@
+.container {
+  margin: 0 24px;
+  text-align: center;
+}
+
+.label {
+  margin-top: 8px;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.circle {
+  transition: stroke-dashoffset 0.6s;
+}

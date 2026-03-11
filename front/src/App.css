@@ -1,0 +1,63 @@
+#root {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Admin/Dashboard page background + text color based on the body data-theme set by SettingsContext */
+body[data-theme="dark"] .admin-theme {
+  background-color: #071029;
+  color: #e6eef8;
+  transition: background-color 220ms ease, color 220ms ease;
+  min-height: 100%;
+}
+
+body[data-theme="light"] .admin-theme {
+  background-color: #f4f6fb;
+  color: #0b1220;
+  transition: background-color 220ms ease, color 220ms ease;
+  min-height: 100%;
+}
+
+/* small visual cue for notifications disabled (lighter opacity) */
+.admin-theme.dimmed {
+  opacity: 0.96;
+}

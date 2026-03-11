@@ -1,0 +1,233 @@
+.container {
+  min-height: 100vh;
+  min-width: 160vh;
+  background-color: #f8fafc;
+  padding: 32px 48px;
+}
+
+.header {
+  margin-bottom: 32px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+}
+
+.subtitle {
+  color: #64748b;
+  margin: 0;
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.mainContent {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  background-color: #f8fafc;
+  min-width: 155px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #f1f5f9;
+  border-top: 3px solid #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== DARK THEME ===== */
+body[data-theme="dark"] .container {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .header {
+  color: inherit;
+}
+
+body[data-theme="dark"] .title {
+  color: #f1f5f9;
+  background: linear-gradient(135deg, #f1f5f9 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+body[data-theme="dark"] .subtitle {
+  color: #94a3b8;
+}
+
+body[data-theme="dark"] .grid {
+  color: inherit;
+}
+
+body[data-theme="dark"] .mainContent {
+  color: inherit;
+}
+
+body[data-theme="dark"] .sidebar {
+  color: inherit;
+}
+
+body[data-theme="dark"] .loading {
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(10px);
+}
+
+body[data-theme="dark"] .spinner {
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top: 3px solid #60a5fa;
+}
+
+/* Ensure all text inside inherits dark mode colors */
+body[data-theme="dark"] .container * {
+  color: inherit;
+}
+
+/* Smooth transitions for theme switching */
+.container,
+.header,
+.title,
+.subtitle,
+.grid,
+.mainContent,
+.sidebar,
+.loading {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Optional: Add hover effects for interactive elements in dark mode */
+body[data-theme="dark"] .mainContent > *,
+body[data-theme="dark"] .sidebar > * {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body[data-theme="dark"] .mainContent > *:hover,
+body[data-theme="dark"] .sidebar > *:hover {
+  transform: translateY(-2px);
+}
+
+/* Focus states for accessibility */
+body[data-theme="dark"] .container:focus-within {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Responsive design for dark mode */
+@media (max-width: 1200px) {
+  body[data-theme="dark"] .container {
+    min-width: auto;
+    padding: 24px 32px;
+  }
+  
+  body[data-theme="dark"] .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  body[data-theme="dark"] .container {
+    padding: 20px 16px;
+  }
+  
+  body[data-theme="dark"] .title {
+    font-size: 24px;
+  }
+  
+  body[data-theme="dark"] .subtitle {
+    font-size: 13px;
+  }
+  
+  body[data-theme="dark"] .grid {
+    gap: 20px;
+  }
+  
+  body[data-theme="dark"] .mainContent,
+  body[data-theme="dark"] .sidebar {
+    gap: 20px;
+  }
+  
+  body[data-theme="dark"] .loading {
+    height: 300px;
+  }
+}
+
+/* Optional: Add a subtle background pattern for visual interest */
+body[data-theme="dark"] .container::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(56, 189, 248, 0.05) 0%, transparent 25%),
+    radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.05) 0%, transparent 25%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Enhanced loading state with better visual feedback */
+body[data-theme="dark"] .loading {
+  position: relative;
+  overflow: hidden;
+}
+
+body[data-theme="dark"] .loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}

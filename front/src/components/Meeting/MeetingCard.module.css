@@ -1,0 +1,70 @@
+.card {
+  padding: 12px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.title {
+  font-weight: 700;
+}
+
+.date {
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Dark mode using media query */
+@media (prefers-color-scheme: dark) {
+  .card {
+    background: #1e293b;
+    color: #f1f5f9;
+  }
+  
+  .title {
+    color: #f1f5f9;
+  }
+  
+  .date {
+    color: #94a3b8;
+  }
+}
+
+/* Alternative: Class-based dark mode */
+.dark-mode .card {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+.dark-mode .title {
+  color: #f1f5f9;
+}
+
+.dark-mode .date {
+  color: #94a3b8;
+}
+
+/* Optional: CSS variables approach */
+:root {
+  --card-bg: #fff;
+  --card-text: #1e293b;
+  --date-color: #64748b;
+}
+
+[data-theme="dark"] {
+  --card-bg: #1e293b;
+  --card-text: #f1f5f9;
+  --date-color: #94a3b8;
+}
+
+.card.vars {
+  background: var(--card-bg);
+  color: var(--card-text);
+}
+
+.card.vars .title {
+  color: var(--card-text);
+}
+
+.card.vars .date {
+  color: var(--date-color);
+}

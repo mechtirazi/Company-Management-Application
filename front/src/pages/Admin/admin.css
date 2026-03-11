@@ -1,0 +1,29 @@
+/* Card container for admin/dashboard page */
+.admin-theme-card {
+  border-radius: 8px;
+  padding: 1rem;
+  transition: background-color 220ms ease, box-shadow 220ms ease, border 220ms ease;
+}
+
+/* light theme card visuals */
+body[data-theme="light"] .admin-theme-card {
+  background-color: #ffffff;
+  color: inherit;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 8px 24px rgba(16,24,40,0.04);
+}
+
+/* dark theme card visuals */
+body[data-theme="dark"] .admin-theme-card {
+  background-color: #0b1220;
+  color: inherit;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.35);
+}
+
+/* ensure card inner elements don't force a light background */
+.admin-theme-card .cardTitle,
+.admin-theme-card .listColumn,
+.admin-theme-card .columnList {
+  color: inherit;
+}

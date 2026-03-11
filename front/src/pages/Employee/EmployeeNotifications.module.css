@@ -1,0 +1,9 @@
+.list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.empty {
+  color: #64748b;
+}

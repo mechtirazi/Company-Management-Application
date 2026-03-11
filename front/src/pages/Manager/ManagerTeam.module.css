@@ -1,0 +1,118 @@
+.container {
+  min-height: 100vh;
+  min-width: 150vh;
+  background-color: #f8fafc;
+  padding: 32px 48px;
+  transition: background 220ms ease, color 220ms ease;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 12px 0;
+}
+
+.subtitle {
+  color: #64748b;
+  margin-bottom: 32px;
+  font-size: 14px;
+}
+
+.searchWrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 32px;
+}
+
+.searchInput {
+  padding: 12px 12px 12px 40px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  width: 400px;
+  background-color: #fff;
+  color: #1e293b;
+  font-size: 14px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #7fb3ff;
+  box-shadow: 0 0 0 3px rgba(127,179,255,0.08);
+}
+
+.statsGrid {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.tableWrapper {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  transition: background 220ms ease, box-shadow 220ms ease;
+}
+
+.loading {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.error {
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.noData {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Dark theme overrides */
+body[data-theme="dark"] .container {
+  background-color: #071029;
+  color: #e6eef8;
+}
+
+body[data-theme="dark"] .title {
+  color: #e6eef8;
+}
+
+body[data-theme="dark"] .subtitle {
+  color: #94a3b8;
+}
+
+body[data-theme="dark"] .searchInput {
+  background-color: #071427;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: inherit;
+}
+
+body[data-theme="dark"] .searchInput:focus {
+  border-color: #7fb3ff;
+  box-shadow: 0 0 0 3px rgba(127,179,255,0.06);
+}
+
+body[data-theme="dark"] .tableWrapper {
+  background-color: #0b1220;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.35);
+}
+
+body[data-theme="dark"] .loading,
+body[data-theme="dark"] .noData {
+  color: #94a3b8;
+}
+
+body[data-theme="dark"] .error {
+  color: #ffb4b4;
+}
+
+/* ensure inner elements inherit color */
+body[data-theme="dark"] .container * {
+  color: inherit;
+}

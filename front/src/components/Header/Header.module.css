@@ -1,0 +1,181 @@
+.header {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+/* Left Part */
+.left {}
+.greeting {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+}
+.page {
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* Right Part */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.notification {
+  text-decoration: none;
+  color: #64748b;
+  font-size: 20px;
+}
+
+.profileBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 600;
+}
+
+.profileText {
+  display: flex;
+  flex-direction: column;
+}
+
+.profileName {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profileEmail {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Dark mode using media query */
+@media (prefers-color-scheme: dark) {
+  .header {
+    background: #1e293b;
+    border-bottom-color: #334155;
+  }
+  
+  .greeting {
+    color: #f1f5f9;
+  }
+  
+  .page {
+    color: #94a3b8;
+  }
+  
+  .notification {
+    color: #94a3b8;
+  }
+  
+  .profileBox {
+    background: #334155;
+    border-color: #475569;
+  }
+  
+  .profileName {
+    color: #f1f5f9;
+  }
+  
+  .profileEmail {
+    color: #94a3b8;
+  }
+}
+
+/* Alternative: Class-based dark mode */
+.dark-mode .header {
+  background: #1e293b;
+  border-bottom-color: #334155;
+}
+
+.dark-mode .greeting {
+  color: #f1f5f9;
+}
+
+.dark-mode .page {
+  color: #94a3b8;
+}
+
+.dark-mode .notification {
+  color: #94a3b8;
+}
+
+.dark-mode .profileBox {
+  background: #334155;
+  border-color: #475569;
+}
+
+.dark-mode .profileName {
+  color: #f1f5f9;
+}
+
+.dark-mode .profileEmail {
+  color: #94a3b8;
+}
+
+/* Optional: CSS variables approach */
+:root {
+  --header-bg: #fff;
+  --header-border: #e2e8f0;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --profile-bg: #f8fafc;
+  --profile-border: #e2e8f0;
+}
+
+[data-theme="dark"] {
+  --header-bg: #1e293b;
+  --header-border: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --profile-bg: #334155;
+  --profile-border: #475569;
+}
+
+.header.vars {
+  background: var(--header-bg);
+  border-bottom-color: var(--header-border);
+}
+
+.greeting.vars {
+  color: var(--text-primary);
+}
+
+.page.vars,
+.notification.vars,
+.profileEmail.vars {
+  color: var(--text-secondary);
+}
+
+.profileBox.vars {
+  background: var(--profile-bg);
+  border-color: var(--profile-border);
+}
+
+.profileName.vars {
+  color: var(--text-primary);
+}

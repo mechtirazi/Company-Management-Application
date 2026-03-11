@@ -1,0 +1,158 @@
+.statCard {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e2e8f0;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.emptyMessage {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.linkPrimary {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #3b82f6;
+}
+
+.linkWarning {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #f59e0b;
+}
+
+.linkSuccess {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: #10b981;
+}
+
+/* ===== DARK THEME ===== */
+body[data-theme="dark"] .statCard {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.3),
+    0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .title {
+  color: #f1f5f9;
+}
+
+body[data-theme="dark"] .emptyMessage {
+  color: #94a3b8;
+}
+
+/* Base link styles for dark mode */
+body[data-theme="dark"] .link {
+  color: #cbd5e1;
+}
+
+body[data-theme="dark"] .link:hover {
+  color: #e2e8f0;
+}
+
+/* Primary link - Blue */
+body[data-theme="dark"] .linkPrimary {
+  color: #60a5fa;
+}
+
+body[data-theme="dark"] .linkPrimary:hover {
+  color: #93c5fd;
+}
+
+/* Warning link - Amber */
+body[data-theme="dark"] .linkWarning {
+  color: #fbbf24;
+}
+
+body[data-theme="dark"] .linkWarning:hover {
+  color: #fcd34d;
+}
+
+/* Success link - Green */
+body[data-theme="dark"] .linkSuccess {
+  color: #34d399;
+}
+
+body[data-theme="dark"] .linkSuccess:hover {
+  color: #6ee7b7;
+}
+
+/* Ensure all text inside stat card inherits dark mode colors */
+body[data-theme="dark"] .statCard * {
+  color: inherit;
+}
+
+/* Smooth transitions for theme switching */
+.statCard,
+.title,
+.emptyMessage,
+.link,
+.linkPrimary,
+.linkWarning,
+.linkSuccess {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Optional: Add hover effect for the entire card in dark mode */
+body[data-theme="dark"] .statCard:hover {
+  border-color: #475569;
+  box-shadow: 
+    0 8px 15px -3px rgba(0, 0, 0, 0.4),
+    0 4px 6px -2px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive design for dark mode */
+@media (max-width: 768px) {
+  body[data-theme="dark"] .statCard {
+    padding: 20px 16px;
+    border-radius: 8px;
+  }
+  
+  body[data-theme="dark"] .title {
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+}
+
+/* Focus states for accessibility */
+body[data-theme="dark"] .link:focus,
+body[data-theme="dark"] .linkPrimary:focus,
+body[data-theme="dark"] .linkWarning:focus,
+body[data-theme="dark"] .linkSuccess:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+  border-radius: 2px;
+}

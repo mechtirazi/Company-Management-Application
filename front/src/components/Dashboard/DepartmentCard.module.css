@@ -1,0 +1,101 @@
+/* src/components/Dashboard/DepartmentCard.module.css */
+.card {
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.name {
+  font-weight: 600;
+  color: #374151;
+  font-size: 16px;
+}
+
+.manager {
+  color: #3b82f6;
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.managerName {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* ===== DARK THEME ===== */
+body[data-theme="dark"] .card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+body[data-theme="dark"] .card:hover {
+  background: #2d3748;
+  border-color: #475569;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+body[data-theme="dark"] .name {
+  color: #f1f5f9;
+}
+
+body[data-theme="dark"] .manager {
+  color: #60a5fa;
+}
+
+body[data-theme="dark"] .managerName {
+  color: #e2e8f0;
+}
+
+/* Optional: Add employee count or other stats if present */
+body[data-theme="dark"] .employeeCount {
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* Ensure all text inside card inherits dark mode colors */
+body[data-theme="dark"] .card * {
+  color: inherit;
+}
+
+/* Smooth transitions for theme switching */
+.card,
+.name,
+.manager,
+.managerName {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Focus state for accessibility */
+body[data-theme="dark"] .card:focus-within {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Responsive design for dark mode */
+@media (max-width: 768px) {
+  body[data-theme="dark"] .card {
+    padding: 12px;
+    border-radius: 6px;
+  }
+  
+  body[data-theme="dark"] .name {
+    font-size: 14px;
+  }
+  
+  body[data-theme="dark"] .manager {
+    font-size: 11px;
+  }
+}
+
+/* Optional: Add status indicators if needed */
+body[data-theme="dark"] .statusActive {
+  color: #34d399;
+}
+
+body[data-theme="dark"] .statusInactive {
+  color: #f87171;
+}

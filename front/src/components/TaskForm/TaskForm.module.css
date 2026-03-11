@@ -1,0 +1,239 @@
+.formContainer {
+  width: 100%;
+  max-width: 500px;
+  background-color: #fff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 32px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 8px 0;
+}
+
+.subtitle {
+  color: #64748b;
+  margin: 0;
+  font-size: 14px;
+}
+
+.input,
+.textarea,
+.select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+  box-sizing: border-box;
+  font-family: inherit;
+  margin-bottom: 20px;
+}
+
+.input:focus,
+.textarea:focus,
+.select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.checkboxContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 20px;
+}
+
+.checkboxContainer:hover {
+  background-color: #f1f5f9;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.button {
+  width: 100%;
+  padding: 14px 20px;
+  background-color: #10b981;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.button:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.messageSuccess {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background-color: #dcfce7;
+  color: #166534;
+  border-radius: 8px;
+  border: 1px solid #bbf7d0;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.messageError {
+  margin-top: 20px;
+  padding: 12px 16px;
+  background-color: #fef2f2;
+  color: #dc2626;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Dark theme overrides for TaskForm */
+body[data-theme="dark"] .formContainer {
+  background: #0b1220;
+  color: #e6eef8;
+  border: 1px solid rgba(255,255,255,0.04);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.35);
+  transition: background 220ms ease, color 220ms ease, box-shadow 220ms ease;
+}
+
+body[data-theme="dark"] .header { color: inherit; }
+
+body[data-theme="dark"] .title {
+  color: #e6eef8;
+}
+
+body[data-theme="dark"] .subtitle {
+  color: #94a3b8;
+}
+
+/* Inputs / textarea / select */
+body[data-theme="dark"] .input,
+body[data-theme="dark"] .textarea,
+body[data-theme="dark"] .select {
+  background-color: #071427;
+  border: 1px solid rgba(255,255,255,0.06);
+  color: inherit;
+  box-shadow: none;
+}
+
+body[data-theme="dark"] .input:focus,
+body[data-theme="dark"] .textarea:focus,
+body[data-theme="dark"] .select:focus {
+  border-color: #7fb3ff;
+  box-shadow: 0 0 0 3px rgba(127,179,255,0.08);
+}
+
+/* Checkbox container */
+body[data-theme="dark"] .checkboxContainer {
+  background-color: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+body[data-theme="dark"] .checkboxContainer:hover {
+  background-color: rgba(255,255,255,0.03);
+}
+
+body[data-theme="dark"] .checkbox {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Button */
+body[data-theme="dark"] .button {
+  color: inherit;
+}
+
+body[data-theme="dark"] .button {
+  background-color: #059669; /* slightly darker green for dark mode */
+  color: #fff;
+  border: none;
+}
+
+body[data-theme="dark"] .button:hover {
+  background-color: #047857;
+}
+
+body[data-theme="dark"] .button:disabled {
+  background-color: #3a4758;
+  cursor: not-allowed;
+}
+
+/* Spinner */
+body[data-theme="dark"] .spinner {
+  border: 2px solid rgba(230,238,248,0.12);
+  border-top: 2px solid #7fb3ff;
+}
+
+/* Messages */
+body[data-theme="dark"] .messageSuccess {
+  background-color: rgba(16,185,129,0.06);
+  color: #7fe3b0;
+  border: 1px solid rgba(16,185,129,0.18);
+}
+
+body[data-theme="dark"] .messageError {
+  background-color: #2b0b0b;
+  color: #ffb4b4;
+  border: 1px solid rgba(255,99,99,0.12);
+}
+
+/* Ensure inner elements inherit color */
+body[data-theme="dark"] .formContainer *,
+body[data-theme="dark"] .formContainer input,
+body[data-theme="dark"] .formContainer textarea,
+body[data-theme="dark"] .formContainer select {
+  color: inherit;
+}

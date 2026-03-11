@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+back/node_modules/
+front/node_modules/
+
+# Production
+dist/
+front/dist/
+
+# Environment variables
+.env
+.env.*
+back/.env
+front/.env.*
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db

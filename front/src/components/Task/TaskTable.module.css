@@ -1,0 +1,100 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(2, 6, 23, 0.04);
+}
+
+.table thead {
+  background: #f4f6fb;
+}
+
+.table th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #1e293b;
+  border-bottom: 1px solid #e6eef8;
+  font-size: 14px;
+}
+
+/* Light theme - table rows */
+.table tbody tr {
+  background: #ffffff;
+}
+
+.table tbody tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+  color: #0b1220;
+}
+
+.table tbody tr:hover td {
+  background: #f1f5f9;
+}
+
+/* fallback for empty state */
+.noData {
+  text-align: center;
+  padding: 20px;
+  color: #64748b;
+  font-style: italic;
+}
+
+/* Action button defaults */
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ===== DARK THEME ===== */
+body[data-theme="dark"] .table {
+  background: transparent;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.35);
+}
+
+body[data-theme="dark"] .table thead {
+  background: rgba(15, 23, 42, 0.8);
+}
+
+body[data-theme="dark"] .table th {
+  color: #e6eef8;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.8);
+}
+
+/* Dark theme - table rows */
+body[data-theme="dark"] .table tbody tr {
+  background: rgba(15, 23, 42, 0.4);
+}
+
+body[data-theme="dark"] .table tbody tr:nth-child(even) {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+body[data-theme="dark"] .table td {
+  color: #dbeafe;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  /* Remove individual background from td, let tr handle it */
+  background: transparent !important;
+}
+
+body[data-theme="dark"] .table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+body[data-theme="dark"] .noData {
+  color: #94a3b8;
+}
+
+/* Action buttons in dark mode */
+body[data-theme="dark"] .actions button {
+  color: inherit;
+}

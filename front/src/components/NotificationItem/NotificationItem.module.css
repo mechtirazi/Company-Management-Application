@@ -1,0 +1,167 @@
+.card {
+  padding: 12px;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.read {
+  background: #f1f5f9;
+}
+
+.title {
+  font-weight: 700;
+}
+
+.message {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.status {
+  color: green;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.button {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  background: #0ea5e9;
+  color: #fff;
+  cursor: pointer;
+}
+
+.disabled {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  background: #d1d5db;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Dark mode using media query */
+@media (prefers-color-scheme: dark) {
+  .card {
+    background: #1e293b;
+    color: #f1f5f9;
+  }
+  
+  .read {
+    background: #334155;
+  }
+  
+  .title {
+    color: #f1f5f9;
+  }
+  
+  .message {
+    color: #94a3b8;
+  }
+  
+  .status {
+    color: #4ade80; /* Brighter green for better visibility */
+  }
+  
+  .button {
+    background: #0369a1; /* Darker blue for dark mode */
+    color: #f0f9ff;
+  }
+  
+  .disabled {
+    background: #475569;
+    color: #64748b;
+  }
+}
+
+/* Alternative: Class-based dark mode */
+.dark-mode .card {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+.dark-mode .read {
+  background: #334155;
+}
+
+.dark-mode .title {
+  color: #f1f5f9;
+}
+
+.dark-mode .message {
+  color: #94a3b8;
+}
+
+.dark-mode .status {
+  color: #4ade80;
+}
+
+.dark-mode .button {
+  background: #0369a1;
+  color: #f0f9ff;
+}
+
+.dark-mode .disabled {
+  background: #475569;
+  color: #64748b;
+}
+
+/* Optional: CSS variables approach */
+:root {
+  --card-bg: #fff;
+  --read-bg: #f1f5f9;
+  --text-color: #1e293b;
+  --message-color: #64748b;
+  --status-color: green;
+  --button-bg: #0ea5e9;
+  --button-color: #fff;
+  --disabled-bg: #d1d5db;
+  --disabled-color: #9ca3af;
+}
+
+[data-theme="dark"] {
+  --card-bg: #1e293b;
+  --read-bg: #334155;
+  --text-color: #f1f5f9;
+  --message-color: #94a3b8;
+  --status-color: #4ade80;
+  --button-bg: #0369a1;
+  --button-color: #f0f9ff;
+  --disabled-bg: #475569;
+  --disabled-color: #64748b;
+}
+
+.card.vars {
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+
+.card.vars.read {
+  background: var(--read-bg);
+}
+
+.card.vars .title {
+  color: var(--text-color);
+}
+
+.card.vars .message {
+  color: var(--message-color);
+}
+
+.card.vars .status {
+  color: var(--status-color);
+}
+
+.button.vars {
+  background: var(--button-bg);
+  color: var(--button-color);
+}
+
+.disabled.vars {
+  background: var(--disabled-bg);
+  color: var(--disabled-color);
+}

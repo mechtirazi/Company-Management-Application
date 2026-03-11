@@ -1,0 +1,127 @@
+.pageWrapper {
+  padding: 16px;
+}
+
+.header {
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.content {
+  display: flex;
+  gap: 16px;
+}
+
+.card {
+  flex: 1;
+  background: var(--card-bg, #fff);
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.loadingState {
+  padding: 12px;
+}
+
+/* ===== DARK THEME ===== */
+body[data-theme="dark"] .pageWrapper {
+  background: #0f172a;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+body[data-theme="dark"] .header {
+  color: inherit;
+}
+
+body[data-theme="dark"] .title {
+  color: #f1f5f9;
+  font-weight: 600;
+}
+
+body[data-theme="dark"] .content {
+  color: inherit;
+}
+
+body[data-theme="dark"] .card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 1px 2px rgba(0, 0, 0, 0.1);
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .loadingState {
+  background: transparent;
+  color: #94a3b8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100px;
+}
+
+/* Optional: Add a loading animation for dark mode */
+body[data-theme="dark"] .loadingState::after {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border: 2px solid #334155;
+  border-top: 2px solid #60a5fa;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-left: 8px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Ensure all text inside cards inherits dark mode colors */
+body[data-theme="dark"] .card * {
+  color: inherit;
+}
+
+/* Smooth transitions for theme switching */
+.pageWrapper,
+.header,
+.title,
+.content,
+.card,
+.loadingState {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Responsive design for dark mode */
+@media (max-width: 768px) {
+  body[data-theme="dark"] .pageWrapper {
+    padding: 12px;
+  }
+  
+  body[data-theme="dark"] .content {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  body[data-theme="dark"] .card {
+    padding: 16px;
+    border-radius: 8px;
+  }
+  
+  body[data-theme="dark"] .title {
+    font-size: 1.125rem;
+  }
+}
+
+/* Optional: Add hover effects for cards in dark mode */
+body[data-theme="dark"] .card:hover {
+  border-color: #475569;
+  box-shadow: 
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.2);
+}

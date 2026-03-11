@@ -1,0 +1,304 @@
+html,
+body {
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.container {
+  min-height: 100vh;
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f6fb;
+  margin: 0;
+  padding: 0;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px #e0e7ef;
+  padding: 40px 32px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  color: #000;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2911ae;
+  margin-bottom: 24px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.input {
+  padding: 12px 14px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 16px;
+  background: #f8f9fa;
+  color: #000;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: #2d6cdf;
+  outline: none;
+}
+
+.button {
+  background: #2d6cdf;
+  color: white;
+  border: none;
+  padding: 12px 0;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background: #1a5bbf;
+}
+
+.error {
+  color: #dc3545;
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin: 8px 0;
+}
+
+.link {
+  color: #2d6cdf;
+  text-decoration: none;
+  font-weight: 500;
+  margin-top: 12px;
+  display: inline-block;
+  transition: color 0.2s;
+}
+
+.link:hover {
+  color: #1a5bbf;
+  text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+  .card {
+    padding: 24px 8px;
+  }
+  .title {
+    font-size: 22px;
+  }
+  .input {
+    font-size: 15px;
+    padding: 10px 8px;
+  }
+  .button {
+    font-size: 15px;
+    padding: 10px 0;
+  }
+}
+
+/* Dark mode using media query */
+@media (prefers-color-scheme: dark) {
+  .container {
+    background: #0f172a;
+  }
+  
+  .card {
+    background: #1e293b;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    color: #f1f5f9;
+  }
+  
+  .title {
+    color: #6366f1; /* Brighter purple for better contrast */
+  }
+  
+  .input {
+    background: #334155;
+    border-color: #475569;
+    color: #f1f5f9;
+  }
+  
+  .input::placeholder {
+    color: #94a3b8;
+  }
+  
+  .input:focus {
+    border-color: #3b82f6;
+    background: #374151;
+  }
+  
+  .button {
+    background: #2563eb;
+  }
+  
+  .button:hover {
+    background: #1d4ed8;
+  }
+  
+  .error {
+    color: #fca5a5;
+    background: #7f1d1d;
+    border-color: #991b1b;
+  }
+  
+  .link {
+    color: #60a5fa;
+  }
+  
+  .link:hover {
+    color: #3b82f6;
+  }
+}
+
+/* Alternative: Class-based dark mode */
+.dark-mode .container {
+  background: #0f172a;
+}
+
+.dark-mode .card {
+  background: #1e293b;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  color: #f1f5f9;
+}
+
+.dark-mode .title {
+  color: #6366f1;
+}
+
+.dark-mode .input {
+  background: #334155;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+.dark-mode .input::placeholder {
+  color: #94a3b8;
+}
+
+.dark-mode .input:focus {
+  border-color: #3b82f6;
+  background: #374151;
+}
+
+.dark-mode .button {
+  background: #2563eb;
+}
+
+.dark-mode .button:hover {
+  background: #1d4ed8;
+}
+
+.dark-mode .error {
+  color: #fca5a5;
+  background: #7f1d1d;
+  border-color: #991b1b;
+}
+
+.dark-mode .link {
+  color: #60a5fa;
+}
+
+.dark-mode .link:hover {
+  color: #3b82f6;
+}
+
+/* Optional: CSS variables approach */
+:root {
+  --container-bg: #f4f6fb;
+  --card-bg: #fff;
+  --card-shadow: 0 2px 12px #e0e7ef;
+  --text-color: #000;
+  --title-color: #2911ae;
+  --input-bg: #f8f9fa;
+  --input-border: #e0e0e0;
+  --input-text: #000;
+  --button-bg: #2d6cdf;
+  --button-hover: #1a5bbf;
+  --error-text: #dc3545;
+  --error-bg: #f8d7da;
+  --error-border: #f5c6cb;
+  --link-color: #2d6cdf;
+  --link-hover: #1a5bbf;
+}
+
+[data-theme="dark"] {
+  --container-bg: #0f172a;
+  --card-bg: #1e293b;
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+  --text-color: #f1f5f9;
+  --title-color: #6366f1;
+  --input-bg: #334155;
+  --input-border: #475569;
+  --input-text: #f1f5f9;
+  --button-bg: #2563eb;
+  --button-hover: #1d4ed8;
+  --error-text: #fca5a5;
+  --error-bg: #7f1d1d;
+  --error-border: #991b1b;
+  --link-color: #60a5fa;
+  --link-hover: #3b82f6;
+}
+
+.container.vars {
+  background: var(--container-bg);
+}
+
+.card.vars {
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  color: var(--text-color);
+}
+
+.title.vars {
+  color: var(--title-color);
+}
+
+.input.vars {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--input-text);
+}
+
+.input.vars::placeholder {
+  color: var(--input-placeholder, #94a3b8);
+}
+
+.button.vars {
+  background: var(--button-bg);
+}
+
+.button.vars:hover {
+  background: var(--button-hover);
+}
+
+.error.vars {
+  color: var(--error-text);
+  background: var(--error-bg);
+  border-color: var(--error-border);
+}
+
+.link.vars {
+  color: var(--link-color);
+}
+
+.link.vars:hover {
+  color: var(--link-hover);
+}

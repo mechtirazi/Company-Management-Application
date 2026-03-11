@@ -1,0 +1,146 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+thead {
+  background: #f4f6fb;
+}
+
+th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+}
+
+td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+tr:hover td {
+  background: #fafafa;
+}
+
+.noData {
+  text-align: center;
+  padding: 20px;
+  color: #777;
+  font-style: italic;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.editBtn {
+  background: #f90;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.editBtn:hover {
+  background: #ffae42;
+}
+
+.deleteBtn {
+  background: #ff4d4d;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.deleteBtn:hover {
+  background: #e04444;
+}
+
+/* Dark theme overrides for MeetingsTable */
+body[data-theme="dark"] .table {
+  background: #0b1220;
+  border-radius: 8px;
+  overflow: hidden;
+  color: #e6eef8;
+  transition: background 220ms ease, color 220ms ease;
+}
+
+body[data-theme="dark"] thead {
+  background: rgba(255,255,255,0.02);
+}
+
+body[data-theme="dark"] th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #e6eef8;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  background-color:rgba(255,255,255,0.04); ;
+}
+
+body[data-theme="dark"] td {
+  padding: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  font-size: 14px;
+  color: inherit;
+}
+
+body[data-theme="dark"] tr:hover td {
+  background: rgba(255,255,255,0.02);
+}
+
+body[data-theme="dark"] .noData {
+  text-align: center;
+  padding: 20px;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+/* Actions / buttons */
+body[data-theme="dark"] .actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+body[data-theme="dark"] .editBtn {
+  background: #2b6cb0;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+body[data-theme="dark"] .editBtn:hover {
+  background: #235a94;
+}
+
+body[data-theme="dark"] .deleteBtn {
+  background: #e04444;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+body[data-theme="dark"] .deleteBtn:hover {
+  background: #b93a3a;
+}
+
+/* Ensure inner elements inherit color inside the table */
+body[data-theme="dark"] .table *,
+body[data-theme="dark"] thead *,
+body[data-theme="dark"] tbody * {
+  color: inherit;
+}
